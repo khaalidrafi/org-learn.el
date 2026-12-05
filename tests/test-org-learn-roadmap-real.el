@@ -65,6 +65,8 @@
     (org-roadmap-get-subtree-tree)
     (org-roadmap-generate (&optional subtree-p))
     (org-roadmap-progress)
+    (org-roadmap-read-roadmap ())
+    (org-roadmap-refresh-roadmap-list ())
     (org-roadmap-import-roadmap-sh (source &optional output-file)))
   "Arglist contract of the spec 006 bridge API.
 Each entry is one org-roadmap symbol the bridge consumes (or the

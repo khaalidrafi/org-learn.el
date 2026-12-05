@@ -101,6 +101,9 @@
 (declare-function org-roadmap-generate "org-roadmap")
 (declare-function org-roadmap-import-roadmap-sh "org-roadmap")
 (declare-function org-roadmap-progress "org-roadmap" ())
+(declare-function org-roadmap-read-roadmap "org-roadmap")
+(declare-function org-roadmap-refresh-roadmap-list "org-roadmap")
+(defvar org-roadmap-site-url "https://roadmap.sh")
 
 ;;; org-roadmap plumbing (lazy dependency, spec 006).
 
@@ -513,21 +516,46 @@ rendered through org-roadmap into the read-only
 
 ;; The autoload for this command lives in org-learn.el (spec 006).
 (defun org-learn-roadmap-import (source &optional output-file)
-  "Import a roadmap.sh SOURCE as an Org TODO tree, then offer planning.
-SOURCE and OUTPUT-FILE pass straight through to
-`org-roadmap-import-roadmap-sh'; no import logic lives here.  A nil
-OUTPUT-FILE inserts the tree into the current buffer.  After the
-import, offer `org-learn-plan-from-roadmap' on the imported tree."
+  "Import a roadmap.sh roadmap as an Org TODO tree, then offer planning.
+SOURCE is a URL, a JSON file or a JSON string, passed straight
+through to `org-roadmap-import-roadmap-sh'; no import logic lives
+here.  An EMPTY interactive input instead reads the roadmap from
+the roadmap.sh list with minibuffer completion
+(`org-roadmap-read-roadmap', the fetched and cached list of
+org-roadmap) and feeds the chosen roadmap's graph URL to the
+pass-through.  A nil OUTPUT-FILE inserts the tree into the current
+buffer.  After the import, offer `org-learn-plan-from-roadmap' on
+the imported tree."
   (interactive
-   (list (read-string "Roadmap.sh URL or JSON file: ")
+   (list (let ((answer (read-string
+                        "Roadmap.sh URL or JSON file (RET: pick from the list): ")))
+           (if (string-empty-p answer)
+               (progn
+                 (org-learn-roadmap--require)
+                 (org-roadmap-read-roadmap))
+             answer))
          (unless current-prefix-arg
            (read-file-name "Export Org to file: "))))
   (org-learn-roadmap--require)
+  ;; A roadmap picked from the list arrives as (SLUG . TITLE): feed
+  ;; its React Flow graph URL to the pass-through importer.
+  (when (consp source)
+    (setq source (format "%s/%s.json" org-roadmap-site-url (car source))))
   (org-roadmap-import-roadmap-sh source output-file)
   (when (y-or-n-p "Plan review items from the imported roadmap? ")
     (when (and output-file (not (derived-mode-p 'org-mode)))
       (find-file output-file))
     (org-learn-plan-from-roadmap)))
+
+(defun org-learn-roadmap-refresh-list ()
+  "Refresh the roadmap.sh list cache of org-roadmap.
+The thin bridge over `org-roadmap-refresh-roadmap-list' (the
+fetched list, its cache and its TTL live in org-roadmap), so the
+org-learn menu and keymap reach the refresh without loading
+org-roadmap themselves."
+  (interactive)
+  (org-learn-roadmap--require)
+  (org-roadmap-refresh-roadmap-list))
 
 (provide 'org-learn-roadmap)
 ;;; org-learn-roadmap.el ends here

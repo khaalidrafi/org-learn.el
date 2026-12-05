@@ -105,6 +105,42 @@ hint when the org-roadmap feature is missing (stub not reachable)."
     (should-error (org-learn-progress-report) :type 'user-error)
     (should-error (org-learn-roadmap-import "stub://x") :type 'user-error)))
 
+;;; The list-picked import (the roadmap list lives in org-roadmap).
+
+(ert-deftest org-learn-roadmap-import-converts-a-list-choice ()
+  "A roadmap chosen from the list ((SLUG . TITLE) from
+`org-roadmap-read-roadmap') is fed to the pass-through importer as
+its React Flow graph URL."
+  (org-learn-roadmap-test--load-stub)
+  (let* ((dir (make-temp-file "org-learn-rmi-" t))
+         (roadmap (get-buffer-create " *org-learn-roadmap-test2*")))
+    (unwind-protect
+        (with-current-buffer roadmap
+          (erase-buffer)
+          (org-mode)
+          (cl-letf (((symbol-function 'y-or-n-p) (lambda (&rest _) nil)))
+            (org-learn-roadmap-import '("stub-roadmap" . "Stub Roadmap")))
+          (should (string-match-p
+                   "^\\* TODO Roadmap: https://roadmap.sh/stub-roadmap.json$"
+                   (buffer-string))))
+      (kill-buffer roadmap)
+      (delete-directory dir t))))
+
+(ert-deftest org-learn-roadmap-import-keeps-url-strings-as-they-are ()
+  "A plain string SOURCE still passes through unchanged."
+  (org-learn-roadmap-test--load-stub)
+  (let ((roadmap (get-buffer-create " *org-learn-roadmap-test3*")))
+    (unwind-protect
+        (with-current-buffer roadmap
+          (erase-buffer)
+          (org-mode)
+          (cl-letf (((symbol-function 'y-or-n-p) (lambda (&rest _) nil)))
+            (org-learn-roadmap-import "https://example.com/r.json"))
+          (should (string-match-p
+                   "^\\* TODO Roadmap: https://example.com/r.json$"
+                   (buffer-string))))
+      (kill-buffer roadmap))))
+
 ;;; Plan from roadmap (spec 006).
 
 (ert-deftest org-learn-roadmap-plan-creates-one-review-item-per-topic ()

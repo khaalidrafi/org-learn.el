@@ -182,5 +182,19 @@ written to and saved in OUTPUT-FILE."
       (save-buffer))
     (message "Stub import of %s" source)))
 
+(defconst org-roadmap-site-url "https://roadmap.sh"
+  "Stub of the org-roadmap site base URL (a defcustom there).")
+
+(defun org-roadmap-read-roadmap ()
+  "Stub of `org-roadmap-read-roadmap': the fixed (SLUG . TITLE) pair.
+The real command completes over the fetched roadmap.sh list in the
+minibuffer; batch tests only need a stable choice."
+  '("stub-roadmap" . "Stub Roadmap"))
+
+(defun org-roadmap-refresh-roadmap-list ()
+  "Stub of `org-roadmap-refresh-roadmap-list': count a fixed list."
+  (interactive)
+  (message "org-roadmap stub: 2 roadmaps in the list"))
+
 (provide 'org-roadmap)
 ;;; org-roadmap-stub.el ends here

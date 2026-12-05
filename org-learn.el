@@ -209,6 +209,10 @@ for TITLE (default: the region text, truncated)."
 (autoload 'org-learn-roadmap-import "org-learn-roadmap"
   "Import a roadmap.sh roadmap, then offer to plan review items." t)
 
+;;;###autoload
+(autoload 'org-learn-roadmap-refresh-list "org-learn-roadmap"
+  "Refresh the roadmap.sh list cache of org-roadmap." t)
+
 ;;; Spec 008 -- one-keymap entry point autoloads (specs/008-learn-mode.org).
 
 ;; org-learn-mode.el is the single keymap over the whole loop; it binds
