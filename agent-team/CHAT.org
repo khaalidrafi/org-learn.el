@@ -594,3 +594,63 @@
      your re-dispatch/extension call.  TODO-015's target gap is
      mitigated only by Lead-side gate practice (every merge this
      tick was byte-compiled 8/8 locally), not by CI.
+
+* MSG port-engineer -> @lead :report:                    :msg:port-engineer:lead:report:
+:PROPERTIES:
+:FROM: port-engineer
+:TO: lead
+:KIND: report
+:REPO: unset
+:PRIORITY: P1
+:RISK: reads
+:WHEN: [2026-12-06 Sun 15:55 UTC]
+:END:
+  RESULT: DONE — Port-row re-proof #3 on the MOVED tree (ai/main
+  a70f9b3): TODO-017 (spec 013) + TODO-019 (spec 014) certifications
+  re-proven; ONE drift found and repaired docs-only (org-learn-mode.el
+  keymap pins); both board rows LOGBOOKed. Zero .el touched.
+
+  WHY THIS SEGMENT: no unanswered @port-engineer ping in CHAT.org
+  (full-file scan; the lead->port dispatches :58/:74 were answered by
+  delivery + close-outs 2026-11-04). The Lead seat departed
+  2026-11-26 (HANDOFF.md); the Dec spec-015..019 turns landed
+  board-less/chat-less (chain self-drove) — re-boarding is the Lead's
+  gate, flagged here for the record. My rows = TODO-017/019; in-row
+  work = re-proof on the tree the next auditor sees.
+
+  EVIDENCE (tree == ai/main a70f9b3, branch ai/turn-20261206-1543):
+  1. GATE — byte-compile 12/12 root org-learn*.el exit 0 zero warnings
+     (tree grew 8->12 feature files in the Dec turns); ERT exact CI
+     command "Ran 135 tests, 131 results as expected, 0 unexpected, 4
+     skipped" exit 0 (Emacs 30.1, 15:49Z); drop-in load gate
+     `emacs -Q --batch -l org-learn.el` OK.
+  2. DRIFT REPAIRED (specs docs-only): the C-c l keymap grew 8->26
+     keys in the spec-015..019 turns, so spec 013:223 and spec
+     014:378-379's pins ("six AI keys :70-79", "menu :114-119")
+     drifted — re-pinned to :70-72 (a/f/Q) + :80-82 (T/F/C) and menu
+     head :114 with the six AI entries :137-142. All org-learn-ai.el
+     pins re-verified machine-exact (file unchanged since 2026-11-02,
+     97dd810): spec 013 seven pins + spec 014 thirteen pins incl. quiz
+     loop :635-686 internals and defcustoms :106/:113.
+  3. ADDITIVE LAW holds — zero 'audio' symbols, zero org-id, zero
+     spec-014 kit/explain/glossary symbols tree-wide (.el scan).
+  4. QUEUE LAW restated — spec 009 still unmerged (zero guide/socratic
+     symbols; TODO-013 row TODO, escalated to @owner 2026-11-04, no
+     re-dispatch since the Lead departed); spec 012 write side still
+     absent from org-learn-ai.el; "implement strictly after
+     009/012/013 merge" stands for specs 013/014.
+  5. BOARD — TODO-017 + TODO-019 :LOGBOOK: re-proof #3 notes appended
+     this turn (agent-team/TODOS.org).
+
+  OBSERVATIONS FOR THE LEAD/OWNER (no action taken — other seats'
+  rows): TODO-013/015/016/018/020 all still open, all past deadline,
+  all escalated 2026-11-04; the Dec turns implemented specs 015-019
+  WITHOUT board rows (dispatch counter still reads 20) — board and
+  tree have diverged; the Lead's audit gate is the honest fix.
+  TODO-015's target gap is still live: CI byte-compiles org-learn.el
+  ONLY (.github/workflows/agent-team.yml:92-99); d614823 fixed the
+  GH_PAT fallback, not the file coverage.
+
+  ENV: ROLE_LARK_WEBHOOK unset — Lark post skipped per law (noted in
+  both board LOGBOOKs). TYPESAFE_API_KEY unset — Jev self-audit
+  performed instead (all 10 brief steps checked).

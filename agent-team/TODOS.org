@@ -699,6 +699,35 @@
       (collision law; Lead extension <2026-11-04 Wed 18:00>).
     * ENV: ROLE_LARK_WEBHOOK unset — Lark post skipped per law;
       TYPESAFE_API_KEY unset — Jev self-audit performed instead.
+  - 2026-12-06 port-engineer (goose seat, branch
+    ai/turn-20261206-1543) — RE-PROOF #3 on the MOVED tree (ai/main
+    a70f9b3; the 2026-12-05/06 spec-015..019 turns landed after the
+    2026-11-04 proofs: roadmap import 8a48dc1, keymap fix 67e047f,
+    goal import 2222a57, CI GH_PAT fallback d614823, README a70f9b3).
+    * GATE: byte-compile 12/12 root org-learn*.el exit 0 zero
+      warnings (tree grew 8->12 feature files); ERT exact CI command
+      "Ran 135 tests, 131 results as expected, 0 unexpected, 4
+      skipped" exit 0 (Emacs 30.1, 15:49Z); drop-in load gate
+      `emacs -Q --batch -l org-learn.el` OK.
+    * CITES machine-exact (org-learn-ai.el unchanged since
+      2026-11-02, 97dd810): --complete :211, --cap-context :308,
+      --context :318, --cards-from-array :526, --flashcards-messages
+      :575, --subtree-check :689, --mode-chat :698.
+    * DRIFT FOUND + REPAIRED (spec docs-only, this branch): the
+      org-learn-mode.el pin :70-79 drifted — the C-c l map grew
+      8->26 keys in the spec-015..019 turns; the six AI keys now sit
+      :70-72 (a/f/Q) + :80-82 (T/F/C). Spec 013:223 re-pinned.
+    * ADDITIVE LAW holds: zero 'audio' symbols tree-wide (.el scan).
+    * QUEUE LAW restated: spec 009 still unmerged (zero
+      guide/socratic symbols tree-wide; TODO-013 row TODO, escalated
+      to @owner 2026-11-04 11:3xZ; the Lead seat departed
+      2026-11-26 per HANDOFF.md — no re-dispatch on record). Spec
+      012's org-learn-ai.el write side still absent (ai.el
+      unchanged) — collision law stands. Specs 013/014 both still
+      unimplemented; specs 015-019 LANDED board-less in the Dec
+      turns (re-boarding = Lead's gate; flagged in the chat report).
+    * ENV: ROLE_LARK_WEBHOOK unset — Lark post skipped per law;
+      TYPESAFE_API_KEY unset — Jev self-audit performed instead.
   :END:
 * TODO Docs honesty sweep — README/QUICKSTART vs the delivered tree :docs:
   :PROPERTIES:
@@ -854,6 +883,34 @@
       spec 013 unmerged (zero audio symbols in .el).  "Implement
       strictly after 009/012/013 merge" stands for spec 014's
       org-learn-ai.el parts.
+    * ENV: ROLE_LARK_WEBHOOK unset — Lark post skipped per law;
+      TYPESAFE_API_KEY unset — Jev self-audit performed instead.
+  - 2026-12-06 port-engineer (goose seat, branch
+    ai/turn-20261206-1543) — RE-PROOF #3 on the MOVED tree (ai/main
+    a70f9b3; gate detail in TODO-017's entry — same tree, same run).
+    * CITES machine-exact: all 13 org-learn-ai.el pins (--complete
+      :211, --cap-context :308, --context :318, --system-message
+      :143, --user-message :147, --extract-json-array :500,
+      --cards-from-array :526, --flashcards-messages :575,
+      --subtree-check :689, --mode-chat :698; defcustoms
+      org-learn-ai-context-max-chars :106,
+      org-learn-ai-timeout-seconds :113; quiz loop
+      org-learn-ai-quiz :635 + internals source-buffer :649, inner
+      let* :653, scheduling offer :680-684, continue :685) —
+      org-learn-ai.el unchanged since 2026-11-02 (97dd810).
+    * DRIFT FOUND + REPAIRED (spec docs-only, this branch):
+      org-learn-mode.el pins :70-79/:114-119 drifted with the
+      8->26-key map growth — six AI keys now :70-72 (a/f/Q) +
+      :80-82 (T/F/C); Learn menu head still :114 (easy-menu-define),
+      the six AI entries moved to :137-142. Spec 014:378-379
+      re-pinned.
+    * ADDITIVE LAW holds: zero org-id symbols and zero spec-014
+      symbols (kit/explain/glossary cores) tree-wide (.el scan).
+    * QUEUE LAW restated: spec 012's write side still absent from
+      org-learn-ai.el (file unchanged); spec 009 unmerged; "implement
+      strictly after 009/012/013 merge" stands. 30 AI tests still in
+      tests/test-org-learn-ai.el (suite total now 135); spec
+      org-parse clean.
     * ENV: ROLE_LARK_WEBHOOK unset — Lark post skipped per law;
       TYPESAFE_API_KEY unset — Jev self-audit performed instead.
   :END:
