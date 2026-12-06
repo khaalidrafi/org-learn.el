@@ -92,7 +92,7 @@
   :group 'org-learn-discipline)
 
 (defcustom org-learn-discipline-habit "org-learn"
-  "loophabits habit name shown in the discipline lines.
+  "Loophabits habit name shown in the discipline lines.
 Set to nil to hide the habit line even when loophabits is loaded."
   :type '(choice (const :tag "No habit line" nil)
                  (string :tag "Habit name"))
@@ -137,7 +137,7 @@ needs the day number anyway."
   (unless (string-match
            "\\`\\([0-9]\\{4\\}\\)-\\([0-9]\\{2\\}\\)-\\([0-9]\\{2\\}\\)\\'"
            date)
-    (error "org-learn: not a YYYY-MM-DD date: %s" date))
+    (error "org-learn: Not a YYYY-MM-DD date: %s" date))
   (time-to-days
    (encode-time 0 0 0
                 (string-to-number (match-string 3 date))
@@ -175,6 +175,7 @@ longest consecutive run in DAYS, :today today's review count and
 
 (defun org-learn-discipline--chain (days)
   "Return the last `org-learn-discipline--chain-days' chain cells.
+DAYS is the day -> count alist the chain is counted from.
 Cells are plists of :date and :count, oldest first; today is last."
   (cl-loop for offset from (- org-learn-discipline--chain-days 1) downto 0
            collect (let ((date (org-learn-discipline--day-string offset)))
@@ -334,7 +335,7 @@ Pure formatting: absent integration keys stay silent."
   "Build and show the org-learn discipline report.
 Today's goals vs actual, the don't-break-the-chain strip of the
 last 28 days, the 7-day due forecast, and the sibling-package lines
-(loophabits habit, org-activity minutes -- silent when those are
+\(loophabits habit, org-activity minutes -- silent when those are
 not loaded)."
   (interactive)
   (let* ((files (seq-filter #'file-exists-p

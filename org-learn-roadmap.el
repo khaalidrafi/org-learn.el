@@ -521,7 +521,7 @@ SOURCE is a URL, a JSON file or a JSON string, passed straight
 through to `org-roadmap-import-roadmap-sh'; no import logic lives
 here.  An EMPTY interactive input instead reads the roadmap from
 the roadmap.sh list with minibuffer completion
-(`org-roadmap-read-roadmap', the fetched and cached list of
+\(`org-roadmap-read-roadmap', the fetched and cached list of
 org-roadmap) and feeds the chosen roadmap's graph URL to the
 pass-through.  A nil OUTPUT-FILE inserts the tree into the current
 buffer.  After the import, offer `org-learn-plan-from-roadmap' on

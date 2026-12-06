@@ -112,7 +112,7 @@ Tests bind a recording stub."
 ;;; The one entry point (Elisp manual, Desktop Notifications).
 
 (defun org-learn-notify (title body &rest _args)
-  "Notify TITLE and BODY, Android-first; never raises.
+  "Notify TITLE and BODY, Android-first; never raise.
 On the Emacs Android port this calls `android-notifications-notify'
 with a stable :urgency and :group pair (the manual's advice: the
 system may disregard urgency that does not match the group's
@@ -215,7 +215,7 @@ unmet.  Notifications go through `org-learn-notify'."
 ;;; elwidget home-screen widgets (the loophabits pattern).
 
 (defun org-learn-notify--on-event (action _arg)
-  "Handle a widget tap: ACTION runs the matching org-learn command."
+  "Handle a widget tap: run the matching org-learn command for ACTION."
   (cond
    ((equal action "review")
     (org-learn-review-interleaved)
@@ -262,7 +262,7 @@ unmet.  Notifications go through `org-learn-notify'."
 One spec, 4x2: the due and new counts, the daily goal progress
 bar, the streak, and Review / Drill / Report buttons whose taps
 run the real commands in Emacs.  Call it once from your init
-(emacshell: after loading org-learn), then `M-x elwidget-refresh'
+\(emacshell: after loading org-learn), then `M-x elwidget-refresh'
 and pick the spec in the Android widget picker."
   (interactive)
   (unless (require 'elwidget nil t)
