@@ -269,8 +269,8 @@ still the destination the command returns."
       (delete-directory dir t))))
 
 (ert-deftest org-learn-goal-import-offers-the-drill-flow ()
-  "An accepted drill offer runs `org-learn-plan-from-roadmap'
-over the saved plan: `org-learn-file' gains exactly one :drill:
+  "An accepted drill offer runs `org-learn-plan-from-roadmap'.
+Over the saved plan, `org-learn-file' gains exactly one :drill:
 review item per milestone, carrying :LEARN_SOURCE: roadmap and the
 reset LEARN_* properties (the bridge command's own idempotence and
 guards are proven by its spec 006 suite; this row proves the
@@ -304,3 +304,6 @@ wiring)."
         (when (and (not was-loaded) (featurep 'org-roadmap))
           (unload-feature 'org-roadmap 'force))
         (delete-directory dir t)))))
+
+(provide 'test-org-learn-goal)
+;;; test-org-learn-goal.el ends here

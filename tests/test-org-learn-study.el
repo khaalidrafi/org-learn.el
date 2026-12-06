@@ -48,8 +48,8 @@
                    '(1 2 3 4 5 6 7 8)))))
 
 (ert-deftest org-learn-study-interleave-preserves-and-spreads ()
-  "Interleaving keeps every item exactly once and, for a balanced
-split, no two neighbors ever share a topic."
+  "Interleaving keeps every item exactly once.
+For a balanced split, no two neighbors ever share a topic."
   (dolist (seed '(1 5 17 99 20261123))
     (let* ((items (org-learn-study-test--interleave-pairs))
            (order (org-learn-study--interleave
@@ -75,8 +75,8 @@ split, no two neighbors ever share a topic."
               ))))
 
 (ert-deftest org-learn-study-practice-loop ()
-  "Practice stores the goal, clocks through the seams, and files the
-reflection as a dated child note."
+  "Practice stores the goal and clocks through the seams.
+The reflection is filed as a dated child note."
   (let* ((events nil)
         (org-learn-study-clock-function
          (lambda () (push 'clocked-in events)))
@@ -104,8 +104,8 @@ reflection as a dated child note."
     (should-error (org-learn-practice "  ") :type 'user-error)))
 
 (ert-deftest org-learn-study-pomodoro-machine ()
-  "Two cycles: focus -> break -> focus -> complete; every phase
-change notifies and the timer seam gets the right minutes."
+  "Two cycles: focus -> break -> focus -> complete.
+Every phase change notifies and the timer seam gets the right minutes."
   (let* ((notes nil)
         (timers nil)
         (org-learn-study-notify-function
