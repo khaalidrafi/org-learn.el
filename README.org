@@ -64,6 +64,9 @@ complete end to end — delivered modules (one spec each, specs/):
   tutor modes, pluggable backend with a keyless default (specs 004, 007)
 - Dashboard — study clock, retention stats, topic dashboard, roadmap
   rollup line (specs 005, 011)
+- Mastery — topic stats with quiz counters, mastery score and
+  growth-areas dashboard bullets (spec 012 dashboard scope; the AI
+  quiz-persistence write side is queued behind spec 009)
 - Roadmap — plan-from-roadmap, progress report and rollup over the
   real org-roadmap API (specs 006, 011)
 - Goal import — =org-learn-goal-import= from web-AI plan files
@@ -78,9 +81,14 @@ complete end to end — delivered modules (one spec each, specs/):
   elwidget home-screen widget (spec 018)
 
 In progress on the team board (agent-team/TODOS.org): the Socratic
-GUIDE tutor mode (spec 009) and the best-of-breed AI-education wave
-candidates from the Director of Engineering notice (study-kit
-generator, mastery tracker, learning-plan generator, audio overview).
+GUIDE tutor mode (spec 009 — the merge the queued AI wave waits on)
+and the remaining best-of-breed AI-education wave candidates from the
+Director of Engineering notice: the study-kit generator (spec 014),
+the audio overview (spec 013) and the learning-plan generator core
+(spec 015 — its plan format already ships: =C-c l g= above reads it;
+the generator itself is not built yet).  The mastery tracker (spec
+012) shipped its dashboard scope above; its AI quiz persistence is
+queued behind spec 009 (collision law).
 
 - [[file:BOOTSTRAP-PROMPT.org][BOOTSTRAP-PROMPT.org]] — the teamify dispatch the Owner points the agent to
 - [[file:agent-team/TODOS.org][agent-team/TODOS.org]] — the team board (single source of truth); its
@@ -89,12 +97,15 @@ generator, mastery tracker, learning-plan generator, audio overview).
 - [[file:AGENTS.md][AGENTS.md]] — local law (project specifics on top of the global agent law)
 - [[file:STATE.org][STATE.org]] — project state: gate proof, compliance audit, next step
 
-Gate (re-proven 2026-11-04): byte-compile of all eight Elisp files is
-warning-free and the ERT suite runs 93 tests (89 results as expected,
-0 unexpected, 4 loud skips when the org-roadmap sibling is not mounted)
-under =emacs -Q --batch=.  CI's test job runs byte-compile + ERT too
-([[file:.github/workflows/agent-team.yml][agent-team.yml]]; its byte-compile scope is narrower — cited in
-STATE.org).  Commands and evidence: STATE.org.
+Gate (re-proven 2026-12-06): byte-compile of all twelve Elisp files is
+warning-free and the ERT suite runs 135 tests (131 results as
+expected, 0 unexpected, 4 loud skips when the org-roadmap sibling is
+not mounted) under =emacs -Q --batch=; the drop-in load gate
+(=emacs -Q --batch -l org-learn.el=, no =-L=) passes too.  CI's test
+job runs byte-compile, the drop-in load gate and ERT
+([[file:.github/workflows/agent-team.yml][agent-team.yml]] :92-124; its byte-compile scope is narrower —
+org-learn.el only — cited in STATE.org).  Commands and evidence:
+STATE.org.
 
 * License
 

@@ -13,7 +13,7 @@
     org-roadmap for planning and progress.  The dependency is real but
     graceful — declared in the package header (org-learn.el:7), and
     required lazily inside the bridge commands only
-    (org-learn-roadmap.el:107-113), so core org-learn still loads under
+    (org-learn-roadmap.el:110-117), so core org-learn still loads under
     CI =-Q= when org-roadmap is absent, and the roadmap commands show a
     one-line install hint instead of failing.  Tests: the stub world
     always runs (tests/support/org-roadmap-stub.el); the real-dep suite
@@ -22,15 +22,17 @@
     trip against the real 0-arg =org-roadmap-progress= API when it is
     (gate: =-L= the sibling repo; TODO-011/012 audits).
 
-* GATE — re-proven 2026-11-04 13:2xZ (port-engineer, Emacs 30.1, org
-  9.7.11; tree b36d63e = ai/main incl. spec-012 dashboard merge
-  79a54b5)
-  - byte-compile, all eight root .el files, warning-free (exit 0 each):
+* GATE — re-proven 2026-12-06 16:2xZ (port-engineer, Emacs 30.1, org
+  9.7.11; tree 1d98683 = ai/main, turn branch ai/turn-20261206-1618;
+  the 2026-11-01..04 proofs are LOGBOOKed on the board rows)
+  - byte-compile, all twelve root org-learn*.el files, warning-free
+    (exit 0 each, zero warnings in the logs):
     #+begin_src sh
       for f in org-learn.el org-learn-ai.el org-learn-dashboard.el \
-               org-learn-drill.el org-learn-mode.el \
+               org-learn-discipline.el org-learn-drill.el \
+               org-learn-goal.el org-learn-mode.el org-learn-notify.el \
                org-learn-quickstart.el org-learn-review.el \
-               org-learn-roadmap.el; do
+               org-learn-roadmap.el org-learn-study.el; do
         emacs -Q --batch -L . --eval "(byte-compile-file \"$f\")"
       done
     #+end_src
@@ -41,20 +43,31 @@
       emacs -Q --batch -L . -l tests/test-org-learn.el \
             -f ert-run-tests-batch-and-exit
     #+end_src
-    -> exit 0, "Ran 97 tests, 93 results as expected, 0 unexpected,
-    4 skipped".  The 4 skips are the real-dependency roadmap suite
-    (org-roadmap sibling not mounted in this container); they RUN and
-    pass when it is mounted (TODO-011/012 audit evidence).
-    REAL-dep world on the merged tree: 97/97 with the sibling mounted
-    (Lead audit of 79a54b5, CHAT.org 11:3xZ tick).
-  - CI (lead-owned workflow, cited not edited): the test job runs both
-    steps — byte-compile (.github/workflows/agent-team.yml:92-99) and
-    ERT (:101-110).  Remaining narrowness cited to @lead: the CI
-    byte-compile step compiles =org-learn.el= only; the seven feature
-    files compile warning-free locally (proof above) but CI does not
-    prove them.  (TODO-015 repair stalled — deadline 08:00Z passed,
-    Lead escalated to @owner 11:3xZ; the local 8-file proof above is
-    the mitigation.)
+    -> exit 0, "Ran 135 tests, 131 results as expected, 0 unexpected,
+    4 skipped" (2026-12-06 16:21Z).  The 4 skips are the
+    real-dependency roadmap suite (org-roadmap sibling not mounted in
+    this container); they RUN and pass when it is mounted (TODO-011/
+    012 audit evidence — last full real-dep proof 97/97 on the
+    2026-11-04 tree, Lead audit of 79a54b5, CHAT.org 11:3xZ tick;
+    the suite has since grown 97 -> 135 with the spec-016..019
+    turns, which no Lead has audited yet).
+  - drop-in load gate (CI step :101-108; Owner 2026-11-12 report):
+    #+begin_src sh
+      emacs -Q --batch -l org-learn.el
+    #+end_src
+    -> loads with no =-L=, =(featurep 'org-learn)= =t=, exit 0.
+  - CI (lead-owned workflow, cited not edited): the test job runs three
+    steps — byte-compile (.github/workflows/agent-team.yml:92-99),
+    drop-in load gate (:101-108) and ERT (:110-124).  Remaining
+    narrowness, STILL LIVE, cited to @lead: the CI byte-compile step
+    compiles =org-learn.el= only (agent-team.yml:96 =for f in
+    org-learn.el; do=); the other eleven root files compile
+    warning-free locally (per-file proof above) but CI does not prove
+    them.  (TODO-015 repair stalled — deadline 2026-11-04 08:00Z
+    passed, Lead escalated to @owner 11:3xZ, no delivery on any
+    turn-branch since; the local 12-file proof above is the
+    mitigation.  One-line fix in the Release/Lead lane:
+    =org-learn.el= -> =org-learn*.el= at :96.)
   - History: gate first proven 2026-11-01 (TODO-001: byte-compile +
     ERT 4/4); suite grew with every spec segment since.
 
@@ -78,39 +91,68 @@
                drift).
 
 * NEXT
-  - Feature wave status 2026-11-04 13:2xZ: specs 001-008, 010, 011
-    DONE on ai/main; spec 012 DASHBOARD scope (mastery + growth
-    areas) MERGED 79a54b5 — its org-learn-ai.el quiz-persistence part
-    stays queued behind TODO-013 (collision law; Lead extension
-    <2026-11-04 Wed 18:00>); spec 009 (Socratic GUIDE) is board
-    TODO-013 (SW seat — deadline 06:00Z passed with no delivery,
-    Lead escalated to @owner 11:3xZ); specs 013/014 board-ready
-    (TODO-017/TODO-019 DONE, audited); spec 015 (learning-plan
-    generator, DoE item 4) authored board-ready as
-    specs/015-learning-plan-generator.org by port-engineer 2026-11-04
-    (TODO-020 coordination law pinned in the spec; awaits Lead
-    boarding).
-  - DoE notice (TODOS.org * NOTICES, 2026-11-03): five best-of-breed
-    AI-education candidates — item 1 is spec 009 / TODO-013; item 3
-    (mastery tracker / growth areas) drafted board-ready as
-    specs/012-mastery-tracker.org by port-engineer 2026-11-04 (boarded
-    as TODO-014); item 5 (audio-overview script) drafted board-ready as
-    specs/013-audio-overview.org by port-engineer 2026-11-04 (TODO-017;
-    queue law in the spec Summary: implements after TODO-013 and
-    TODO-014's org-learn-ai.el part merge); item 2 (study-kit
-    generator) drafted board-ready as specs/014-study-kit.org by
-    port-engineer 2026-11-04 (TODO-019; verified board-ready against
-    the live tree and closed out 2026-11-04 ~08:1xZ — all pinned cites
-    re-proven, additive law holds, queue law unchanged; queue law in
-    the spec Summary: implements after specs 009/012/013 merge; org-id
-    cite law with the unsaved-buffer degradation branch pinned);
-    item 4 (learning-plan
-    generator) awaits boarding — TODO-020's research digest lane.
-  - Docs honesty (port-engineer segment 2026-11-04): README.org and
-    this file refreshed to the delivered tree (dependency law, gate
-    counts, CI cites); the stale STATUS commentary line in
-    org-learn.el:31 updated.
-  - Cite to the Lead (lead-owned files, not edited): the DoE notice
-    flagged the TODOS.org dispatch counter (reads 11 while TODO-012
-    exists) — worth a control-commit true-up; the CI byte-compile
-    narrowness above is a workflow edit for the Lead's lane.
+  - Feature wave status 2026-12-06 16:2xZ (tree 1d98683 = ai/main):
+    specs 001-008, 010, 011 DONE (2026-11-01..04 chain); spec 012
+    DASHBOARD scope MERGED 79a54b5 — its org-learn-ai.el
+    quiz-persistence write side stays queued behind TODO-013
+    (collision law; TODO-014 row ONGOING for that part only); specs
+    016/017/018 landed 2026-11-23 (3d2ff23: evidence-based study,
+    discipline engine, notifications+widgets) and spec 019 landed
+    2026-12-06 (2222a57: goal import from web-AI plan files) — ALL
+    FOUR BOARD-LESS: the chain self-drove 2026-11-05..12-06 while the
+    Lead seat was away (HANDOFF.md), so no rows were boarded and no
+    Lead audit ran; re-boarding + auditing them is the Lead's gate
+    (flagged to @lead 2026-12-06 15:55Z, CHAT.org).  Spec 015
+    (learning-plan generator CORE — new file org-learn-plan.el) is
+    authored board-ready (specs/015-learning-plan-generator.org) but
+    NOT landed; its plan FORMAT is live today — =C-c l g=
+    (org-learn-goal.el, spec 019) reads/saves it and the web planning
+    skill documents it for AI assistants (README.org Quickstart).
+  - Queue laws that still hold: spec 009 (Socratic GUIDE, TODO-013,
+    SW seat) unmerged — escalated to @owner 2026-11-04 11:3xZ, no
+    re-dispatch on record (the Lead seat departed 2026-11-26,
+    HANDOFF.md); specs 013/014 (audio overview, study kit) remain
+    SPEC-ONLY — their Summaries pin "implement strictly after
+    009/012/013 merge".  TODO-013's deadline (2026-11-04 Tue 06:00Z)
+    passed with no delivery and no show-cause.
+  - Open board rows 2026-12-06: TODO-013 (SW, escalated to @owner),
+    TODO-014 (ONGOING — queued org-learn-ai.el write side only),
+    TODO-015 (CI byte-compile scope — still live, agent-team.yml:96
+    compiles org-learn.el only; Release lane, lead-owned workflow,
+    escalated), TODO-016 (QA audit v2), TODO-018 (docs honesty sweep
+    — served TODAY by the port-engineer fallback lane: README.org +
+    this file refreshed, LOGBOOKed on the row), TODO-020 (research
+    digest v2, devin provisional lane).  Every open row is past its
+    deadline; re-dispatch, show-cause acceptance and DONE transitions
+    are the (vacant) Lead's gate.
+  - DoE notice (TODOS.org * NOTICES, 2026-11-03): item 1 = spec 009
+    (queued, TODO-013); item 2 = spec 014 (spec-only, queued); item
+    3 = spec 012 (dashboard scope merged 79a54b5); item 4 = spec 015
+    (spec-only — core unlanded, plan format live via spec 019); item
+    5 = spec 013 (spec-only, queued).
+  - Docs honesty (port-engineer segment 2026-12-06, branch
+    ai/turn-20261206-1618, TODO-018 fallback lane — the nemotron
+    seat never delivered and both its deadlines lapsed 2026-11-04):
+    README.org and this file refreshed to the delivered tree — spec
+    012 module row added to README's Status list, gate counts
+    corrected (8 files/97 tests -> 12 files/135 tests), CI step cites
+    corrected (byte-compile :92-99, drop-in load gate :101-108, ERT
+    :110-124), wave status restated (specs 016-019 landed board-less;
+    spec 015 core unlanded, format live), dependency-law bridge cite
+    re-pinned (org-learn-roadmap.el:110-117), org-learn.el STATUS
+    commentary refreshed (comment-only).  Every README command and
+    binding claim re-verified against the code this turn: keymap keys
+    q/c/r/p/P/R/L/g all bound (org-learn-mode.el:52-84), C-c l R
+    empty-answer list pick + C-c l L refresh (org-learn-roadmap.el
+    :518-549, :550-560), C-c l g overwrite-protected import with the
+    :drill: offer (org-learn-goal.el:184-232), graceful org-roadmap
+    dependency (org-learn.el:7 header + lazy bridge).  No QUICKSTART
+    file exists in-tree (never landed; git log confirms) — the
+    README Quickstart section is the doc surface and it is accurate.
+  - Cite to the Lead (lead-owned files, not edited): TODO-015's fix
+    is a one-line workflow edit (=for f in org-learn.el; do= ->
+    =for f in org-learn*.el; do=, agent-team.yml:96) in the Release/
+    Lead lane; the board/tree divergence (specs 016-019 landed with
+    no rows, TODO-013/015/016/018/020 open past deadline with the
+    Lead seat vacant) needs the Lead's audit gate and the Owner's
+    re-dispatch/re-seating call.
