@@ -220,7 +220,10 @@ the format name.
 - TTS playback / audio synthesis: OUT (DoE notice item 5 cuts it; the
   script is plain spoken text — the seam a future TTS segment reads).
 - Keymap and Learn-menu binding: OUT of this segment.  The =C-c l= map
-  already carries six AI keys (=org-learn-mode.el=:70-79); TODO-013's
+  already carries six AI keys (=org-learn-mode.el=:70-72 and :80-82 —
+  re-pinned 2026-12-06 after the map grew 8->26 keys in the spec
+  015-019 turns; the six AI keys themselves are unchanged: a/f/Q plus
+  the TRACE/FOCUS/CLEAR tutor modes T/F/C); TODO-013's
   rider edits =tests/test-org-learn-mode.el= and the GUIDE binding
   lands in that same lane, so this spec touches neither
   =org-learn-mode.el= nor its test file.  M-x entry only; a binding is
