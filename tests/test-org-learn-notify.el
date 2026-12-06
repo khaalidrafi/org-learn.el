@@ -29,8 +29,8 @@
 (require 'org-learn-notify)
 
 (ert-deftest org-learn-notify-android-first ()
-  "When the Android function is defined it wins, with the manual's
-stable :urgency and :group pair."
+  "When the Android function is defined it wins.
+It sends the manual's stable :urgency and :group pair."
   (let ((sent nil))
     (cl-letf (((symbol-function org-learn-notify-android-function)
                (lambda (&rest args) (push args sent))))
@@ -69,8 +69,8 @@ stable :urgency and :group pair."
       (should (= (length notes) 1)))))
 
 (ert-deftest org-learn-notify-check-nudge-once-per-day ()
-  "The evening nudge fires once while the goal is unmet, then goes
-quiet for the rest of the day."
+  "The evening nudge fires once while the goal is unmet.
+It then goes quiet for the rest of the day."
   (let ((notes nil))
     (cl-letf* (((symbol-function org-learn-notify-desktop-function)
                 (lambda (&rest args)

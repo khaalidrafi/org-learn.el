@@ -105,8 +105,8 @@ a non-review note never counts."
                    "9")))
 
 (ert-deftest org-learn-discipline-forecast-buckets ()
-  "Future SCHEDULED dates land in their day buckets; today never
-counts as future."
+  "Future SCHEDULED dates land in their day buckets.
+Today never counts as future."
   (let* ((file (org-learn-discipline-test--temp-file
                 (format "* TODO Soon
 SCHEDULED: %s
@@ -137,8 +137,8 @@ SCHEDULED: %s
     (should (= (org-learn-discipline--minutes-today (list file)) 25))))
 
 (ert-deftest org-learn-discipline-dashboard-lines ()
-  "Goals, streak and time always render; integrations only with
-their facts present -- the silence law."
+  "Goals, streak and time always render.
+Integrations only with their facts present -- the silence law."
   (let ((lines (org-learn-discipline-dashboard-lines
                 (list :done-today 4 :goal-reviews 10
                       :streak 3 :best 7
@@ -165,8 +165,8 @@ their facts present -- the silence law."
     (should (member "- Emacs time today (org-activity): 90 min" lines))))
 
 (ert-deftest org-learn-discipline-data-smoke ()
-  "The data plist derives from one file's evidence; integrations
-stay nil without their packages."
+  "The data plist derives from one file's evidence.
+Integrations stay nil without their packages."
   (let* ((file (org-learn-discipline-test--temp-file
                 (org-learn-discipline-test--entry-with-notes)))
          (data (org-learn-discipline--data (list file))))

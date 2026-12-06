@@ -108,8 +108,8 @@ hint when the org-roadmap feature is missing (stub not reachable)."
 ;;; The list-picked import (the roadmap list lives in org-roadmap).
 
 (ert-deftest org-learn-roadmap-import-converts-a-list-choice ()
-  "A roadmap chosen from the list ((SLUG . TITLE) from
-`org-roadmap-read-roadmap') is fed to the pass-through importer as
+  "A roadmap choice is fed to the pass-through importer.
+The list from `org-roadmap-read-roadmap' ((SLUG . TITLE)) supplies
 its React Flow graph URL."
   (org-learn-roadmap-test--load-stub)
   (let* ((dir (make-temp-file "org-learn-rmi-" t))
