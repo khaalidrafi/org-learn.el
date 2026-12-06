@@ -445,9 +445,18 @@ jobs:
             exit 0
           fi
           rm -rf /tmp/llmfisher-src
-          git clone --quiet --depth 1 \
+          # bash -e: a dead or revoked GH_PAT (clone exit 128,
+          # "Invalid username or token") reddened the whole seat lane on
+          # 2026-12-06 (org-roadmap run 47597907318) — against this step's
+          # own design law "gomodel lane stays DOWN -> fallback (never
+          # red)".  Degrade the failed clone to the local fallback, same
+          # law.
+          if ! git clone --quiet --depth 1 \
             "https://x-access-token:${GH_PAT}@github.com/khaalidrafi/llmfisher" \
-            /tmp/llmfisher-src
+            /tmp/llmfisher-src; then
+            echo "::warning::llmfisher clone failed (GH_PAT expired or revoked?) — gomodel lane stays down -> fallback (never red)"
+            exit 0
+          fi
           docker rm -f gomodel >/dev/null 2>&1 || true
           # Tuned env block = llmfisher docker-compose.yml gomodel service
           # verbatim (field types checked per the GoModel source; a wrong
@@ -1185,9 +1194,18 @@ jobs:
             exit 0
           fi
           rm -rf /tmp/llmfisher-src
-          git clone --quiet --depth 1 \
+          # bash -e: a dead or revoked GH_PAT (clone exit 128,
+          # "Invalid username or token") reddened the whole seat lane on
+          # 2026-12-06 (org-roadmap run 47597907318) — against this step's
+          # own design law "gomodel lane stays DOWN -> fallback (never
+          # red)".  Degrade the failed clone to the local fallback, same
+          # law.
+          if ! git clone --quiet --depth 1 \
             "https://x-access-token:${GH_PAT}@github.com/khaalidrafi/llmfisher" \
-            /tmp/llmfisher-src
+            /tmp/llmfisher-src; then
+            echo "::warning::llmfisher clone failed (GH_PAT expired or revoked?) — gomodel lane stays down -> fallback (never red)"
+            exit 0
+          fi
           docker rm -f gomodel >/dev/null 2>&1 || true
           # Tuned env block = llmfisher docker-compose.yml gomodel service
           # verbatim (field types checked per the GoModel source; a wrong
