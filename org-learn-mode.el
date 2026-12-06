@@ -84,7 +84,11 @@
     (define-key map (kbd "v") 'org-learn-practice)
     (define-key map (kbd "V") 'org-learn-practice-end)
     (define-key map (kbd "m") 'org-learn-pomodoro)
-    (define-key map (kbd "R") 'org-learn-discipline-report)
+    ;; S, not R: the spec 017 segment bound the discipline report
+    ;; onto R and silently clobbered the roadmap import (README.org
+    ;; documents C-c l R as `org-learn-roadmap-import').  Restored
+    ;; 2026-12-06; S was free (streaks).
+    (define-key map (kbd "S") 'org-learn-discipline-report)
     (define-key map (kbd "N") 'org-learn-notify-mode)
     (define-key map (kbd "q") 'org-learn-quickstart)
     (define-key map (kbd "?") 'org-learn-mode-help)

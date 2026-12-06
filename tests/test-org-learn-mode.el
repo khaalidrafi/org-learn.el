@@ -44,6 +44,11 @@
     ("Q" . org-learn-ai-quiz)
     ("D" . org-learn-dashboard)
     ("p" . org-learn-plan-from-roadmap)
+    ;; Regression row (2026-12-06): the spec 017 segment bound the
+    ;; discipline report onto R and clobbered the roadmap import;
+    ;; S is its key now.
+    ("R" . org-learn-roadmap-import)
+    ("S" . org-learn-discipline-report)
     ("P" . org-learn-progress-report)
     ("s" . org-learn-study)
     ("T" . org-learn-ai-trace)
