@@ -238,5 +238,9 @@ with an ellipsis."
 
 (load (expand-file-name "tests/test-org-learn-notify.el" default-directory))
 
+;;; Goal import tests (spec 019) -- same single-entry law.
+
+(load (expand-file-name "tests/test-org-learn-goal.el" default-directory))
+
 (provide 'test-org-learn)
 ;;; test-org-learn.el ends here

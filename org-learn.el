@@ -237,6 +237,12 @@ for TITLE (default: the region text, truncated)."
 (autoload 'org-learn-quickstart "org-learn-quickstart"
   "Walk a new user from zero to the full loop: file, capture, review, tour." t)
 
+;;; Spec 019 -- goal import autoload (specs/019-goal-import.org).
+
+;;;###autoload
+(autoload 'org-learn-goal-import "org-learn-goal"
+  "Initialize a new learning goal from a web-AI generated plan file." t)
+
 (provide 'org-learn)
 ;; Spec 002 -- review scheduling lives in org-learn-review.el (one
 ;; feature per file, AGENTS.md).  org-learn is provided first so the

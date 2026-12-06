@@ -31,6 +31,7 @@ The package is a small module set at the repo root:
 | `org-learn-drill.el` | Drill-style practice. |
 | `org-learn-dashboard.el` | Progress dashboard. |
 | `org-learn-roadmap.el` | The graceful org-roadmap bridge (spec 006). |
+| `org-learn-goal.el` | Initialize learning goals from web-AI plan files (spec 019). |
 | `org-learn-ai.el` | The AI-assisted lane. |
 | `STATE.org` / `BOOTSTRAP-PROMPT.org` | Work state and the bootstrapping prompt. |
 | `tests/`, `Makefile` | ERT suite and the gate commands. |

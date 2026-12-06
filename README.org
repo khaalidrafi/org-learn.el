@@ -37,6 +37,15 @@ the top of this file); =M-x org-learn-quickstart= itself never
 requires it — without it installed, those keys report a friendly
 install hint.
 
+A learning goal can also start on the web: a web-based AI writes
+the plan file (the org-learn goal skill for AI assistants pins the
+format), and =C-c l g= (=M-x org-learn-goal-import=) initializes
+the goal from it — the plan is saved under
+=`org-learn-goal-plans-directory'= (default =~/org/goals=), a
+declined overwrite keeps an existing goal's progress, and the
+:drill: review items are offered on the spot.  The loop then
+continues with the keys above (spec 019).
+
 * Status
 
 Built by a teamified agent chain on the agent-team kit
@@ -52,6 +61,8 @@ complete end to end — delivered modules (one spec each, specs/):
   rollup line (specs 005, 011)
 - Roadmap — plan-from-roadmap, progress report and rollup over the
   real org-roadmap API (specs 006, 011)
+- Goal import — =org-learn-goal-import= from web-AI plan files
+  (spec 019)
 - Fast start — =org-learn-mode= with one =C-c l= keymap, plus the
   quickstart wizard (specs 008, 010)
 - Evidence-based techniques — interleaved review, Feynman notes,
