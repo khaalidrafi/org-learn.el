@@ -29,9 +29,11 @@
 ;; in Org files and the package helps you capture, review and grow it.
 ;;
 ;; STATUS: the capture -> review -> grow loop is complete (capture,
-;; review, drill, AI tutor, dashboard, roadmap bridge, one keymap,
-;; quickstart); the team layer runs on the agent-team kit -- see
-;; BOOTSTRAP-PROMPT.org, README.org and agent-team/.
+;; review, drill, AI tutor, dashboard, mastery growth areas, roadmap
+;; bridge, one keymap, quickstart, evidence study techniques,
+;; discipline, notifications/widgets, goal import); the team layer
+;; runs on the agent-team kit -- see BOOTSTRAP-PROMPT.org, README.org
+;; and agent-team/.
 ;;
 ;; DEPENDENCY: org-roadmap is a REAL dependency since spec 006
 ;; (Owner order 2026-11-01 18:28Z: "org-learn should depend on
