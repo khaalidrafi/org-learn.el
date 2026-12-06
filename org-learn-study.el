@@ -225,6 +225,7 @@ seeded from today's date, so one day's session is deterministic."
 
 (defun org-learn-study--read-multiline (prompt)
   "Read lines from the minibuffer until an empty line ends input.
+PROMPT is the minibuffer prompt shown before each line.
 Return the joined text, without the terminating empty line."
   (let ((lines nil)
         (more t))

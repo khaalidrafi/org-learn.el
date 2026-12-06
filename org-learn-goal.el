@@ -129,7 +129,7 @@ with no level-2 milestone headings each signals a `user-error'
 with the reason, so the import command stops before anything is
 written."
   (unless (and file (file-exists-p file))
-    (user-error "org-learn: goal plan file not found: %s" file))
+    (user-error "org-learn: Goal plan file not found: %s" file))
   (with-temp-buffer
     (insert-file-contents file)
     (let ((org-inhibit-startup t))
@@ -137,12 +137,12 @@ written."
     (let ((root (org-learn-goal--find-root)))
       (unless root
         (user-error
-         "org-learn: no \"Plan:\" root heading in %s -- the goal plan format is a level-1 \"* TODO Plan: <goal>\" heading with level-2 milestones"
+         "org-learn: No \"Plan:\" root heading in %s -- the goal plan format is a level-1 \"* TODO Plan: <goal>\" heading with level-2 milestones"
          file))
       (let ((goal (org-learn-goal--root-goal root))
             (text (buffer-string)))
         (when (string-empty-p goal)
-          (user-error "org-learn: no goal in the plan root heading of %s"
+          (user-error "org-learn: No goal in the plan root heading of %s"
                       file))
         (save-restriction
           (narrow-to-region
@@ -152,7 +152,7 @@ written."
                 (tasks (org-learn-goal--headings-at 3)))
             (unless milestones
               (user-error
-               "org-learn: plan for \"%s\" has no level-2 milestone headings"
+               "org-learn: Plan for \"%s\" has no level-2 milestone headings"
                goal))
             (list :goal goal
                   :source (or (org-entry-get root "SOURCE")
@@ -192,10 +192,12 @@ existing plan file is only overwritten after confirmation, so the
 progress a continued goal carries (:LEARN_PROGRESS: properties,
 DONE states) survives re-imports from the web AI.  After saving,
 the drill flow is offered over the saved tree
-(`org-learn-plan-from-roadmap': one :drill: review item per
+\(org-learn-plan-from-roadmap': one :drill: review item per
 milestone).  The loop then continues with the usual Learn keys:
-C-c l r reviews what is due, C-c l P writes progress back onto the
-goal plan.  Return the plan file.  Interactively, FILE is prompted
+\\<org-learn-mode-map>\\[org-learn-review] reviews what is due,
+\\<org-learn-mode-map>\\[org-learn-progress-report] writes progress
+back onto the goal plan.  Return the plan file.  Interactively,
+FILE is prompted
 for starting in `org-learn-goal-download-directory'."
   (interactive
    (list (read-file-name

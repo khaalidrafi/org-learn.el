@@ -593,6 +593,33 @@
     10:00Z deadline passed with no show-cause and no audit report.
     Escalated to the Owner (CHAT.org lead -> @owner :escalation:).
     Row stays TODO pending the Owner's call.
+  - 2026-12-06 port-engineer (goose seat, branch
+    ai/turn-20261206-2038) — PORT-SIDE COMPLIANCE REPAIR SWEEP (not
+    the QA audit v2 itself; that stays the QA seat's audit-only duty
+    — this is the repair half, the Port lane per MEMBERS duties
+    "Principal/Software/Port — elisp work ... byte-compile+ert gate
+    green").  First full-tree checkdoc pass (local law: header style
+    passes M-x checkdoc).  15 nits found in 5 files — the four
+    board-less spec-016/017/018/019 modules plus org-learn-roadmap.el:
+    org-learn-discipline.el:95 defcustom first-line cap, :140 error
+    message cap, :177 DAYS argument doc, :336 col-0 paren escape;
+    org-learn-goal.el:132/:140/:145/:155 user-error message caps
+    (org-learn-ai.el style), :194 col-0 paren escape, :196 literal
+    C-c keys -> \\<org-learn-mode-map>\\[org-learn-review] /
+    \\[org-learn-progress-report]; org-learn-notify.el:115/:218
+    imperative mood, :264 col-0 paren escape; org-learn-roadmap.el
+    :523 col-0 paren escape; org-learn-study.el:227 PROMPT argument
+    doc.  All docstring/comment-only except the five capitalized
+    message first-words (grep-verified: no test asserts those
+    strings).  GATE AFTER (Emacs 30.1, 20:46-47Z, tree 7ab2ac1 =
+    ai/main): checkdoc 12/12 root files ZERO diagnostics; byte-compile
+    12/12 exit 0 zero warnings; ERT exact CI command "Ran 135 tests,
+    131 results as expected, 0 unexpected, 4 skipped" exit 0; drop-in
+    load featurep=t.  Full inventory: STATE.org compliance section.
+    ENV: ROLE_LARK_WEBHOOK unset — Lark post skipped per law, noted
+    here per the session-brief instruction.  Row stays TODO; the QA
+    audit v2 and the DONE transition remain the QA seat's and the
+    Lead's gate.
   :END:
 * DONE Author spec 013 — audio-overview script (DoE wave item 5) :spec-013:ai:audio:
   :PROPERTIES:

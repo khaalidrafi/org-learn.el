@@ -22,11 +22,14 @@
     trip against the real 0-arg =org-roadmap-progress= API when it is
     (gate: =-L= the sibling repo; TODO-011/012 audits).
 
-* GATE — re-proven 2026-12-06 17:34Z (port-engineer, Emacs 30.1, org
-  9.7.11; tree bef6372 = ai/main, turn branch ai/turn-20261206-1732;
-  the 16:33Z merge added no code — identical content to the 16:2xZ
-  pre-merge proof on the 1618 branch; the 2026-11-01..04 proofs are
-  LOGBOOKed on the board rows)
+* GATE — re-proven 2026-12-06 20:47Z (port-engineer, Emacs 30.1, org
+  9.7.11; tree 7ab2ac1 = ai/main, turn branch ai/turn-20261206-2038):
+  byte-compile 12/12 exit 0 zero warnings; ERT exact CI command
+  "Ran 135 tests, 131 results as expected, 0 unexpected, 4 skipped"
+  exit 0; drop-in load =featurep=t=; checkdoc 12/12 root files ZERO
+  diagnostics (15 nits cleared this turn — see the compliance
+  section).  Prior proofs: 17:34Z on bef6372, 15:49Z on a70f9b3,
+  2026-11-01..04 LOGBOOKed on the board rows.
   - byte-compile, all twelve root org-learn*.el files, warning-free
     (exit 0 each, zero warnings in the logs):
     #+begin_src sh
@@ -46,7 +49,8 @@
             -f ert-run-tests-batch-and-exit
     #+end_src
     -> exit 0, "Ran 135 tests, 131 results as expected, 0 unexpected,
-    4 skipped" (2026-12-06 16:21Z).  The 4 skips are the
+    4 skipped" (latest 2026-12-06 20:46Z; earlier runs 16:21Z,
+    15:49Z).  The 4 skips are the
     real-dependency roadmap suite (org-roadmap sibling not mounted in
     this container); they RUN and pass when it is mounted (TODO-011/
     012 audit evidence — last full real-dep proof 97/97 on the
@@ -82,6 +86,25 @@
   - CLOSED     CI ert gap — cited 2026-11-01, fixed by the Lead the
                same day: the CI test job now runs the ERT suite
                (workflow :101-110).
+  - FIXED 2026-12-06 checkdoc sweep — all 12 root org-learn*.el now
+    ZERO diagnostics (local law: "header style passes M-x checkdoc").
+    15 nits cleared, docstring/comment-only except five user-error
+    messages whose first word was capitalized to the org-learn-ai.el
+    style (no test asserts those strings — ERT 135/131/0/4 after):
+    defcustom+docstring capitalization (discipline), DAYS and PROMPT
+    argument docs added (discipline --chain, study --read-multiline),
+    four col-0 parens escaped (discipline, goal, notify, roadmap),
+    goal's literal "C-c l r / C-c l P" docstring keys replaced with
+    \\<org-learn-mode-map>\\[org-learn-review] /
+    \\[org-learn-progress-report] forms, notify's two imperative-mood
+    docstrings reworded.  Pre-sweep the nits sat in five files — the
+    four board-less spec-016/017/018/019 modules plus
+    org-learn-roadmap.el
+    (discipline 4, goal 6, notify 3, roadmap 1, study 1) — the
+    spec-016..019 modules had never had a checkdoc pass (no Lead
+    audit ran on those turns).  Known remainder: the ONE pre-existing
+    nit tests/test-org-learn-ai.el:227 (C-c keycode) is TODO-013's
+    boarded rider (SW lane), deliberately untouched.
   - SUPERSEDED org-roadmap "boundary law" (declared, never required) —
                Owner order 2026-11-01 18:28Z made org-roadmap a REAL
                graceful dependency (spec 006, TODO-007 DONE); the old
@@ -168,3 +191,15 @@
     no rows, TODO-013/015/016/018/020 open past deadline with the
     Lead seat vacant) needs the Lead's audit gate and the Owner's
     re-dispatch/re-seating call.
+  - Port compliance sweep 2026-12-06 20:4xZ (port-engineer, branch
+    ai/turn-20261206-2038): the tree's first FULL checkdoc pass —
+    15 nits found and fixed (inventory in the compliance section
+    above), concentrated in the four board-less spec-016/017/018/
+    019 modules that had never had a checkdoc pass, plus
+    org-learn-roadmap.el.  Post-fix gate re-proven green: checkdoc
+    12/12 zero diagnostics, byte-compile 12/12 zero warnings, ERT
+    135/131/0/4, drop-in load OK.  Repair evidence LOGBOOKed on
+    TODO-016 (the whole-repo compliance row) as port-side repair —
+    the QA seat's audit-only duty is untouched.  Known remainder:
+    the single pre-existing nit tests/test-org-learn-ai.el:227 is
+    TODO-013's boarded rider (SW lane), deliberately untouched.
