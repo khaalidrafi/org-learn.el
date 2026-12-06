@@ -750,6 +750,43 @@
     (nvidia/nemotron-3.5-lightning:free@cline) with the final window 23:30
     +06; a second lapse goes to the Owner for re-seating.
   - 2026-11-04 lead: clock opened at dispatch.
+  - 2026-12-06 port-engineer (goose seat, branch
+    ai/turn-20261206-1732) — CLOSE-OUT of the fallback-lane delivery
+    (the nemotron seat never delivered and both its deadlines lapsed
+    2026-11-04; the Lead seat departed 2026-11-26 per HANDOFF.md).
+    * DELIVERED: e0ca7a1 (README.org + STATE.org docs refresh; the
+      org-learn.el STATUS block change is comment-only, zero behavior
+      — 2026-11-04 port-lane precedent; flagged honestly: the row's
+      gate says "no .el edits", the comment-only exception is the
+      precedent the commit message cites), merged to ai/main as
+      bef6372 16:33Z.  The 1618 turn landed the work but posted
+      neither chat nor LOGBOOK — this entry and the CHAT.org report
+      (17:3xZ) supply the missing close-out.
+    * GATE re-proven on the merged tree bef6372 (Emacs 30.1, org
+      9.7.11, 17:32-34Z): byte-compile 12/12 root org-learn*.el exit
+      0 zero warnings; ERT exact CI command "Ran 135 tests, 131
+      results as expected, 0 unexpected, 4 skipped" exit 0; drop-in
+      load gate `emacs -Q --batch -l org-learn.el` -> featurep=t,
+      exit 0.
+    * DOCS PINS spot-verified this turn, all machine-exact: CI step
+      names at .github/workflows/agent-team.yml:92/:101/:110 and the
+      TODO-015 gap still live (byte-compile loop :96 compiles
+      org-learn.el ONLY — lead-owned file, cited not edited); keymap
+      keys c:66 o:67 r:68 p:74 g:75 R:76 L:77 P:78 q:94 bound
+      (org-learn-mode.el); roadmap import :518 + refresh-list
+      :550-560 (C-c l R/L bound at org-learn-mode.el:76-77); goal
+      import :184-233 with the :drill: offer :216 (C-c l g bound
+      :75); README/STATE counts (twelve files, 135 tests) match the
+      gate; QUICKSTART.org never existed (git log --all -- QUICKSTART*
+      empty, no in-tree file).
+    * DRIFT REPAIRED docs-only (STATE.org, this branch): suite-loader
+      cite :184-230 -> :187-243 (loads span study:235, discipline:237,
+      notify:239, goal:243); keymap span cite :52-84 -> :66-94; stale
+      "runs all 97" -> "runs all 135"; GATE header re-pointed to the
+      merged-tree 17:34Z proof.
+    * ENV: ROLE_LARK_WEBHOOK unset — Lark post skipped per law;
+      TYPESAFE_API_KEY unset — Jev self-audit performed instead
+      (all 10 brief steps checked).
   :END:
 * DONE Author spec 014 — study-kit generator (DoE wave item 2) :spec-014:ai:study-kit:
   :PROPERTIES:
