@@ -22,9 +22,11 @@
     trip against the real 0-arg =org-roadmap-progress= API when it is
     (gate: =-L= the sibling repo; TODO-011/012 audits).
 
-* GATE — re-proven 2026-12-06 16:2xZ (port-engineer, Emacs 30.1, org
-  9.7.11; tree 1d98683 = ai/main, turn branch ai/turn-20261206-1618;
-  the 2026-11-01..04 proofs are LOGBOOKed on the board rows)
+* GATE — re-proven 2026-12-06 17:34Z (port-engineer, Emacs 30.1, org
+  9.7.11; tree bef6372 = ai/main, turn branch ai/turn-20261206-1732;
+  the 16:33Z merge added no code — identical content to the 16:2xZ
+  pre-merge proof on the 1618 branch; the 2026-11-01..04 proofs are
+  LOGBOOKed on the board rows)
   - byte-compile, all twelve root org-learn*.el files, warning-free
     (exit 0 each, zero warnings in the logs):
     #+begin_src sh
@@ -37,8 +39,8 @@
       done
     #+end_src
   - ert, the exact CI command (the suite entry
-    tests/test-org-learn.el loads every test file, :184-230, so the
-    single =-l= runs all 97):
+    tests/test-org-learn.el loads every test file, :187-243, so the
+    single =-l= runs all 135):
     #+begin_src sh
       emacs -Q --batch -L . -l tests/test-org-learn.el \
             -f ert-run-tests-batch-and-exit
@@ -91,7 +93,8 @@
                drift).
 
 * NEXT
-  - Feature wave status 2026-12-06 16:2xZ (tree 1d98683 = ai/main):
+  - Feature wave status 2026-12-06 (tree bef6372 = ai/main; content
+    = the 1618 branch, merged 16:33Z):
     specs 001-008, 010, 011 DONE (2026-11-01..04 chain); spec 012
     DASHBOARD scope MERGED 79a54b5 — its org-learn-ai.el
     quiz-persistence write side stays queued behind TODO-013
@@ -142,13 +145,22 @@
     re-pinned (org-learn-roadmap.el:110-117), org-learn.el STATUS
     commentary refreshed (comment-only).  Every README command and
     binding claim re-verified against the code this turn: keymap keys
-    q/c/r/p/P/R/L/g all bound (org-learn-mode.el:52-84), C-c l R
+    q/c/r/p/P/R/L/g all bound (org-learn-mode.el:66-94), C-c l R
     empty-answer list pick + C-c l L refresh (org-learn-roadmap.el
     :518-549, :550-560), C-c l g overwrite-protected import with the
-    :drill: offer (org-learn-goal.el:184-232), graceful org-roadmap
-    dependency (org-learn.el:7 header + lazy bridge).  No QUICKSTART
+    :drill: offer (org-learn-goal.el:184-233, offer :216), graceful
+    org-roadmap dependency (org-learn.el:7 header + lazy bridge).  No QUICKSTART
     file exists in-tree (never landed; git log confirms) — the
     README Quickstart section is the doc surface and it is accurate.
+  - Re-verification 2026-12-06 17:3xZ (port-engineer, branch
+    ai/turn-20261206-1732, tree bef6372): the pins above were
+    machine-checked again post-merge and three cite drifts repaired
+    (suite loader :184-230 -> :187-243; keymap span :52-84 ->
+    :66-94; "runs all 97" -> "runs all 135" — the suite grew with
+    the spec-016..019 turns).  TODO-018's board LOGBOOK gained its
+    missing 2026-12-06 close-out entry (the 1618 turn delivered
+    e0ca7a1 but posted neither chat nor LOGBOOK) — the "LOGBOOKed
+    on the row" claim in the open-rows bullet above is now true.
   - Cite to the Lead (lead-owned files, not edited): TODO-015's fix
     is a one-line workflow edit (=for f in org-learn.el; do= ->
     =for f in org-learn*.el; do=, agent-team.yml:96) in the Release/
