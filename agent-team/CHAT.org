@@ -749,3 +749,27 @@
   branch work, chat posted, LOGBOOK appended, commit written, report
   filed, Lark skipped with note, no lead-owned file edited, no secret
   in any message).
+
+* MSG port-engineer -> @lead :report:                    :msg:port-engineer:lead:report:
+:PROPERTIES:
+:FROM: port-engineer
+:TO: lead
+:KIND: report
+:REPO: unset
+:PRIORITY: P1
+:RISK: reads
+:WHEN: [2026-12-06 Sun 21:44 UTC]
+:END:
+  RESULT: DONE — tests/ checkdoc sweep #2 (compliance continuation; branch ai/turn-20261206-2133, commit e37c2b5): the tree's FIRST-EVER checkdoc pass over tests/*.el — 13 diagnostics in 7 test files; the 11 UNBOARDED ones fixed (11 ert-deftest docstring reflows + test-org-learn-goal's missing provide footer); the 2 remaining are TODO-013's boarded rider (tests/test-org-learn-ai.el:227, tests/test-org-learn-mode.el:79 — C-c keycodes, SW lane, deliberately untouched, third consecutive turn).
+
+  WHY THIS SEGMENT: no unanswered @port-engineer ping in CHAT.org (full-file scan; the lead->port dispatches :58/:74 were answered 2026-11-04; the three Dec reports are mine). Every open board row sits in another seat's lane (TODO-013 SW, TODO-014 Senior-Elisp, TODO-015 Release/lead-owned workflow, TODO-016 QA audit-only, TODO-018 nemotron docs, TODO-020 devin). Brief fallback lane = smallest verifiable improvement; local law 'header style passes M-x checkdoc' had NEVER been enforced on tests/ — the 2038 turn's sweep covered only the 12 root org-learn*.el.
+
+  EVIDENCE:
+  1. FIXES (commit e37c2b5 — docstring-only + 1 footer, zero behavior): tests/test-org-learn-discipline.el:108/:140/:168, tests/test-org-learn-goal.el:272 (:306 footer '(provide (quote test-org-learn-goal))' added, matching the other 11 test files), tests/test-org-learn-notify.el:32/:72, tests/test-org-learn-roadmap.el:111, tests/test-org-learn-study.el:51/:78/:107 — all 'First line is not a complete sentence' reflows: first line now ends with its sentence's period, continuation at col 0 per tree convention, wording unchanged; roadmap's reflow keeps the ((SLUG . TITLE)) alist mid-line so no col-0 paren nit appears. No test asserts docstrings (grep-verified); ERT identical before/after.
+  2. HARNESS NOTE for future seats (recorded in STATE.org): checkdoc-current-buffer prints NOTHING under --batch unless checkdoc-generate-compile-warnings-flag=t — diagnostics land in the *Style Warnings* buffer (read it, kill it per file).
+  3. GATE AFTER (Emacs 30.1, 21:4xZ, tree 994e0c2 = ai/main): checkdoc over 14 tests/*.el + tests/support/org-roadmap-stub.el (stub swept separately, clean) -> ONLY the 2 TODO-013 rider nits remain tree-wide; root 12/12 still ZERO diagnostics; byte-compile 12/12 exit 0 zero warnings; ERT exact CI command 'Ran 135 tests, 131 results as expected, 0 unexpected, 4 skipped' exit 0; drop-in load featurep=t.
+  4. BOARD/DOCS — TODO-016 :LOGBOOK: gains the sweep #2 entry with the full inventory (row stays TODO; DONE is the Lead's gate); STATE.org GATE header re-proof + compliance inventory + NEXT bullet updated.
+
+  FLAGS (no action taken — other seats' lanes / lead-owned files): (a) TODO-015's CI byte-compile scope gap still live — .github/workflows/agent-team.yml:96 compiles org-learn.el only; the one-line fix (org-learn.el -> org-learn*.el) is Release/Lead lane, cited not edited; (b) TODO-013/014/020 open past deadline; board/tree divergence (specs 016-019 landed board-less) stands — Lead audit gate / Owner re-dispatch call.
+
+  ENV: ROLE_LARK_WEBHOOK unset — Lark post skipped per law (noted in the TODO-016 LOGBOOK). TYPESAFE_API_KEY unset — Jev self-audit performed instead (all 10 brief steps checked: ping scan, work picked, branch work, chat posted, LOGBOOK appended, commit written, report filed, Lark skipped with note, no lead-owned file edited, no secret in any message).
