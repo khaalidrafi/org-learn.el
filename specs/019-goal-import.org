@@ -9,6 +9,18 @@
 #+STATUS: skill (for the web-AI side, delivered in the z.ai agent's
 #+STATUS: skill directory, not here) and THIS spec's Emacs half — the
 #+STATUS: command that consumes the files.
+#+STATUS:
+#+STATUS: SUPERSEDED 2026-12-07 by the Owner's Discord clarification,
+#+STATUS: verbatim: "I don't understand why you made a new series of
+#+STATUS: commands '-goal-' when this was just about importing what
+#+STATUS: the AI made online, not a new 'goal' feature, but starting
+#+STATUS: online JUST as you would on org-learn and continue offline
+#+STATUS: with generated files."  The goal lane (org-learn-goal.el,
+#+STATUS: =C-c l g=, the menu row, the plans directory) is REMOVED:
+#+STATUS: a web-AI plan is a roadmap file the EXISTING import reads
+#+STATUS: (=C-c l R= / =org-learn-roadmap-import=), and the loop
+#+STATUS: continues with the keys org-learn already has (=C-c l p/r/P=).
+#+STATUS: Spec 015's plan generator work rides the same import.
 
 * Summary
 

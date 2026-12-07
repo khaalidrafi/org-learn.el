@@ -239,11 +239,10 @@ for TITLE (default: the region text, truncated)."
 (autoload 'org-learn-quickstart "org-learn-quickstart"
   "Walk a new user from zero to the full loop: file, capture, review, tour." t)
 
-;;; Spec 019 -- goal import autoload (specs/019-goal-import.org).
-
-;;;###autoload
-(autoload 'org-learn-goal-import "org-learn-goal"
-  "Initialize a new learning goal from a web-AI generated plan file." t)
+;;; The spec 019 goal-import lane was folded back (Owner order,
+;;; Discord 2026-12-07): a web-AI plan is a roadmap file the
+;;; EXISTING import reads (org-learn-roadmap-import, C-c l R); no
+;;; separate goal feature exists.
 
 (provide 'org-learn)
 ;; Spec 002 -- review scheduling lives in org-learn-review.el (one

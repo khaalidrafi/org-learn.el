@@ -38,18 +38,17 @@ requires it — without it installed, those keys report a friendly
 install hint.
 
 Planning a NEW subject can also start on the web, instead of in
-Emacs: the user decides to learn something new, plans it in a
-web-based AI chat, and the chat writes the files Emacs imports.  The
-org-learn goal skill for AI assistants pins BOTH formats: a roadmap
-file (a JSON in the org-roadmap simple ={"title", "items"}= shape,
-imported with =C-c l R= / =M-x org-learn-roadmap-import= — type the
-file's path at the prompt) and a goal plan file (the spec 015 shape,
-a level-1 "Plan:" TODO root with milestones and tasks).  =C-c l g= (=M-x org-learn-goal-import=) initializes the goal
-from the plan — it is saved under
-=`org-learn-goal-plans-directory'= (default =~/org/goals=), a
-declined overwrite keeps an existing goal's progress, and the
-:drill: review items are offered on the spot.  The loop then
-continues with the keys above (spec 019).
+Emacs: you decide to learn something new, plan it in a web-based AI
+chat, and Emacs simply IMPORTS what the chat wrote — there is no
+separate "goal" feature, the loop is the one org-learn already runs.
+The web AI writes ONE file: a roadmap in the org-roadmap simple
+={"title", "items"}= JSON shape (the org-learn planning skill for AI
+assistants pins the format).  Back in Emacs, =C-c l R=
+(=M-x org-learn-roadmap-import=) reads that file — type its path at
+the prompt — saves the Org roadmap tree, and offers to plan the
+:drill: review items (=C-c l p=).  The loop then continues with the
+same keys as always: =C-c l r= reviews what is due and =C-c l P=
+writes progress back onto the roadmap.
 
 * Status
 
@@ -69,8 +68,6 @@ complete end to end — delivered modules (one spec each, specs/):
   quiz-persistence write side is queued behind spec 009)
 - Roadmap — plan-from-roadmap, progress report and rollup over the
   real org-roadmap API (specs 006, 011)
-- Goal import — =org-learn-goal-import= from web-AI plan files
-  (spec 019)
 - Fast start — =org-learn-mode= with one =C-c l= keymap, plus the
   quickstart wizard (specs 008, 010)
 - Evidence-based techniques — interleaved review, Feynman notes,
@@ -85,8 +82,8 @@ GUIDE tutor mode (spec 009 — the merge the queued AI wave waits on)
 and the remaining best-of-breed AI-education wave candidates from the
 Director of Engineering notice: the study-kit generator (spec 014),
 the audio overview (spec 013) and the learning-plan generator core
-(spec 015 — its plan format already ships: =C-c l g= above reads it;
-the generator itself is not built yet).  The mastery tracker (spec
+(spec 015 — its plan output rides the roadmap import above; the
+generator itself is not built yet).  The mastery tracker (spec
 012) shipped its dashboard scope above; its AI quiz persistence is
 queued behind spec 009 (collision law).
 

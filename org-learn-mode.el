@@ -72,7 +72,6 @@
     (define-key map (kbd "Q") 'org-learn-ai-quiz)
     (define-key map (kbd "D") 'org-learn-dashboard)
     (define-key map (kbd "p") 'org-learn-plan-from-roadmap)
-    (define-key map (kbd "g") 'org-learn-goal-import)
     (define-key map (kbd "R") 'org-learn-roadmap-import)
     (define-key map (kbd "L") 'org-learn-roadmap-refresh-list)
     (define-key map (kbd "P") 'org-learn-progress-report)
@@ -129,8 +128,7 @@ a friendly `user-error' when invoked."
     ["Discipline report" org-learn-discipline-report]
     ["Due notifications" org-learn-notify-mode]
     ["Plan review from the roadmap" org-learn-plan-from-roadmap]
-    ["Import a web-AI learning goal..." org-learn-goal-import]
-    ["Import a roadmap.sh roadmap..." org-learn-roadmap-import]
+    ["Import a roadmap (roadmap.sh or a web-AI file)..." org-learn-roadmap-import]
     ["Refresh the roadmap list" org-learn-roadmap-refresh-list]
     ["Show the progress report" org-learn-progress-report]
     "--"
