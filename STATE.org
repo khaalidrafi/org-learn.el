@@ -33,7 +33,15 @@
   sweep #2 (11 more nits fixed) — checkdoc now covers 14 tests/*.el
   + the support stub too; ONLY TODO-013's two rider nits
   (test-org-learn-ai.el:227, test-org-learn-mode.el:79) remain
-  tree-wide.  Prior proofs: 17:34Z on bef6372, 15:49Z on a70f9b3,
+  tree-wide.  Re-proven 2026-12-07 00:2xZ on cfcf650 = ai/main
+  (branch ai/turn-20261207-0024): ERT exact CI command
+  "Ran 135 tests, 131 results as expected, 0 unexpected, 4 skipped"
+  exit 0; drop-in load =featurep=t=; and the Makefile strict gate
+  (byte-compile-error-on-warn t over all 12 SRCS, =make compile=)
+  exit 0 zero warnings — the local strict equivalent of the
+  TODO-015-narrow CI byte-compile step.  Convention audit #3 this
+  turn found ZERO repairs needed (detail in the compliance section
+  below).  Prior proofs: 17:34Z on bef6372, 15:49Z on a70f9b3,
   2026-11-01..04 LOGBOOKed on the board rows.
   - byte-compile, all twelve root org-learn*.el files, warning-free
     (exit 0 each, zero warnings in the logs):
@@ -124,6 +132,36 @@
     under --batch, checkdoc-current-buffer needs
     checkdoc-generate-compile-warnings-flag=t and the diagnostics
     read from the *Style Warnings* buffer.
+  - VERIFIED 2026-12-07 00:2xZ port-side convention audit #3 —
+    the three local-law conventions checkdoc CANNOT see, machine-
+    verified tree-wide for the first time (port-engineer, branch
+    ai/turn-20261207-0024, tree cfcf650 = ai/main, Emacs 30.1):
+    (1) =-*- lexical-binding: t; -*-= present in ALL 27 .el files
+    (12 root + 14 tests + the support stub) — zero missing;
+    (2) one feature per file — every root and test file carries
+    exactly ONE =(provide 'feature)= matching its filename (the
+    stub provides =org-roadmap= by design — it stands in for the
+    sibling package); (3) public-prefix law — every top-level
+    defun/defvar/defconst/defcustom/defgroup/defmacro/defsubst/
+    defface in the 12 root files starts with =org-learn-= except
+    THREE legitimate exceptions: org-learn.el:67 =(defgroup
+    org-learn ...)= (the package's own customization group,
+    =:prefix "org-learn-"=), org-learn-review.el:411 and
+    org-learn-roadmap.el:106 (defvars of the UPSTREAM variables
+    =org-agenda-custom-commands= / =org-roadmap-site-url= —
+    compiler-quiet declarations with explanatory comments; the
+    support stub mirrors =org-roadmap-site-url= at :185).  Plus
+    the first recorded run of the Makefile strict gate
+    (=byte-compile-error-on-warn t= over all 12 SRCS): exit 0,
+    zero warnings.  ZERO repairs needed — the audit is the
+    deliverable.  Known remainder tree-wide: TODO-013's rider pair
+    only.  Coverage inventory: 174 public defuns, 85 with literal
+    test references; the uncovered rest are =--= internal helpers
+    (exercised indirectly) plus four single-dash interactive
+    commands (org-learn-pomodoro-cancel, org-learn-roadmap-refresh-
+    list, org-learn-roadmap-rollup-files — exercised by the
+    real-dep suite, one of the 4 skips — and org-learn-register-
+    widgets); new tests are the QA seat's lane (MEMBERS duty law).
   - SUPERSEDED org-roadmap "boundary law" (declared, never required) —
                Owner order 2026-11-01 18:28Z made org-roadmap a REAL
                graceful dependency (spec 006, TODO-007 DONE); the old
@@ -226,4 +264,9 @@
     TODO-013's rider pair.  Known remainder (tree-wide): the two
     pre-existing nits tests/test-org-learn-ai.el:227 and
     tests/test-org-learn-mode.el:79 are TODO-013's boarded rider
-    (SW lane), deliberately untouched.
+    (SW lane), deliberately untouched.  Sweep #3 (2026-12-07
+    00:2xZ, branch ai/turn-20261207-0024): convention audit —
+    lexical-binding / one-feature-per-file / public-prefix laws
+    machine-verified tree-wide (27 .el files), ZERO repairs
+    needed; Makefile strict gate (byte-compile-error-on-warn t,
+    all 12 SRCS) exit 0 recorded for the first time.
