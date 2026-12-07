@@ -653,6 +653,54 @@
     here).  TYPESAFE_API_KEY unset — Jev self-audit performed
     instead.  Row stays TODO; the QA audit v2 and the DONE
     transition remain the QA seat's and the Lead's gate.
+  - 2026-12-07 port-engineer (goose seat, branch
+    ai/turn-20261207-0024) — PORT-SIDE COMPLIANCE SWEEP #3: the
+    convention half checkdoc cannot see, machine-verified tree-
+    wide for the first time (tree cfcf650 = ai/main, Emacs 30.1).
+    No unanswered @port-engineer ping in CHAT.org (full-file scan;
+    the lead->port dispatches :58/:74 were answered 2026-11-04;
+    the Dec reports are port's own).  Every open row sits in
+    another seat's lane (TODO-013 SW, TODO-014 Senior-Elisp,
+    TODO-015 Release/lead-owned workflow, TODO-016 QA audit-only,
+    TODO-018 nemotron docs, TODO-020 devin) — fallback lane =
+    smallest verifiable improvement (brief step 2).  RESULTS
+    (zero repairs needed; the audit is the deliverable):
+    (1) -*- lexical-binding: t; -*- present in ALL 27 .el files
+    (12 root + 14 tests + tests/support/org-roadmap-stub.el);
+    (2) one feature per file — every root and test file carries
+    exactly ONE (provide 'feature) matching its filename (the
+    stub provides org-roadmap by design); (3) public-prefix law —
+    all top-level defun/defvar/defconst/defcustom/defgroup/
+    defmacro/defsubst/defface forms in the 12 root files are
+    org-learn- prefixed except THREE legitimate exceptions:
+    org-learn.el:67 (defgroup org-learn — the package's own group,
+    :prefix "org-learn-"), org-learn-review.el:411 +
+    org-learn-roadmap.el:106 (defvars of the UPSTREAM variables
+    org-agenda-custom-commands / org-roadmap-site-url —
+    compiler-quiet declarations with explanatory comments; the
+    support stub mirrors org-roadmap-site-url at :185); (4) first
+    recorded run of the Makefile strict gate (byte-compile-error-
+    on-warn t over all 12 SRCS, `make compile` equivalent run
+    directly — `make` itself is not installed in this container):
+    exit 0, zero warnings — the local strict equivalent of the
+    TODO-015-narrow CI byte-compile step (agent-team.yml:96
+    compiles org-learn.el only; cited not edited, lead-owned).
+    GATE re-proof on cfcf650: ERT exact CI command "Ran 135
+    tests, 131 results as expected, 0 unexpected, 4 skipped"
+    exit 0; drop-in load featurep=t; strict compile exit 0.
+    Coverage inventory (informational, QA lane untouched): 174
+    public defuns, 85 with literal test references; uncovered
+    remainder is =--= internal helpers plus four single-dash
+    interactive commands (org-learn-pomodoro-cancel,
+    org-learn-roadmap-refresh-list, org-learn-roadmap-rollup-files
+    — exercised by the real-dep suite, one of the 4 skips — and
+    org-learn-register-widgets); new tests are the QA seat's lane
+    per MEMBERS duty law.  Full inventory: STATE.org compliance
+    section + GATE header re-proof.  Row stays TODO; the QA audit
+    v2 and the DONE transition remain the QA seat's and the
+    Lead's gate.  ENV: ROLE_LARK_WEBHOOK unset — Lark post
+    skipped per law (noted here); TYPESAFE_API_KEY unset — Jev
+    self-audit performed instead (all brief steps checked).
   :END:
 * DONE Author spec 013 — audio-overview script (DoE wave item 5) :spec-013:ai:audio:
   :PROPERTIES:
